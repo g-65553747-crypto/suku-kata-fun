@@ -6,9 +6,7 @@ const VOWEL_DEFS = [
     { id: 'a', text: 'a', speak: 'a', type: 'standard' },
     { id: 'i', text: 'i', speak: 'i', type: 'standard' },
     { id: 'u', text: 'u', speak: 'u', type: 'standard' },
-    // E-Taling (Sounds like 'ay' in Bay)
     { id: 'e_taling', text: 'e', speak: 'é', type: 'taling', label: 'Taling (é)' }, 
-    // E-Pepet (Sounds like 'uh' in About)
     { id: 'e_pepet', text: 'e', speak: 'uh', type: 'pepet', label: 'Pepet (ə)' },
     { id: 'o', text: 'o', speak: 'o', type: 'standard' }
 ];
@@ -38,8 +36,8 @@ const VOWEL_ROW = VOWEL_DEFS.map(v => ({
 
 const ALL_DATA = [
     { id: 'vocal', title: 'Vokal', rows: [VOWEL_ROW] },
-    { id: 'set1', title: 'Set 1 (B-L)', rows: generateSyllables(CONSONANTS_SET_1) },
-    { id: 'set2', title: 'Set 2 (M-Z)', rows: generateSyllables(CONSONANTS_SET_2) }
+    { id: 'set1', title: 'KV Set 1 (B-L)', rows: generateSyllables(CONSONANTS_SET_1) },
+    { id: 'set2', title: 'KV Set 2 (M-Z)', rows: generateSyllables(CONSONANTS_SET_2) }
 ];
 
 const FLAT_SYLLABLES = [
@@ -78,7 +76,7 @@ const PasskeyModal = ({ onClose, onSuccess }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-in fade-in duration-200 font-mali">
             <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl transform transition-all scale-100">
                 <div className="flex justify-between items-center mb-6">
                     <h3 className="text-xl font-bold text-gray-700 flex items-center gap-2">
@@ -176,7 +174,7 @@ const RecordingModal = ({ item, onClose, onSave, existingAudio }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 font-mali">
             <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl animate-in fade-in zoom-in duration-200">
                 <div className="flex justify-between items-center mb-6">
                     <h3 className="text-xl font-bold text-gray-700">Rakam Suara: <span className="text-purple-600 text-2xl ml-2">{item.display}</span></h3>
@@ -270,19 +268,33 @@ const LearnView = ({ onBack, recordings, setRecordings, playSound }) => {
     };
 
     return (
-        <div className="flex flex-col h-full max-w-4xl mx-auto p-4 font-fredoka">
-            <div className="flex justify-between items-center mb-4">
-                <button onClick={onBack} className="p-3 bg-white rounded-full shadow-lg hover:bg-gray-100 text-purple-600">
-                    <ArrowLeft size={28} />
-                </button>
-                <button 
-                    onClick={handleModeToggle}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full font-bold shadow-md transition-all
-                        ${recordingMode ? 'bg-red-500 text-white ring-2 ring-red-300' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
-                >
-                    {recordingMode ? <><Mic size={20} /> Studio Mode</> : <><Lock size={16} className="text-gray-400"/> Studio Mode</>}
-                </button>
+        <div className="flex flex-col h-full w-full mx-auto p-4 font-mali">
+            {/* Header Area */}
+            <div className="flex flex-col gap-4 mb-6">
+                <div className="flex justify-between items-start w-full relative">
+                    <button onClick={onBack} className="p-3 bg-white rounded-full shadow-lg hover:bg-gray-100 text-purple-600 shrink-0">
+                        <ArrowLeft size={28} />
+                    </button>
+                    
+                    {/* Centered Large Title */}
+                    <div className="absolute left-0 right-0 top-2 flex justify-center pointer-events-none">
+                        <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-purple-700 bg-white/90 px-8 py-3 rounded-full shadow-md backdrop-blur-sm pointer-events-auto">
+                            Vokal dan Suku Kata KV
+                        </h2>
+                    </div>
+
+                    <button 
+                        onClick={handleModeToggle}
+                        className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold shadow-md transition-all shrink-0 z-10
+                            ${recordingMode ? 'bg-red-500 text-white ring-4 ring-red-300' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
+                    >
+                        {recordingMode ? <><Mic size={24} /> Studio Mode</> : <><Lock size={20} className="text-gray-400"/> Studio Mode</>}
+                    </button>
+                </div>
             </div>
+
+            {/* Spacer for Title layout */}
+            <div className="h-12 md:h-16 lg:h-20"></div>
 
             {showPasskey && (
                 <PasskeyModal 
@@ -300,15 +312,16 @@ const LearnView = ({ onBack, recordings, setRecordings, playSound }) => {
                 />
             )}
 
-            <div className="flex justify-center space-x-2 md:space-x-4 mb-4 overflow-x-auto py-2">
+            {/* Large Tabs */}
+            <div className="flex justify-center gap-4 mb-6 overflow-x-auto py-2 w-full px-4">
                 {ALL_DATA.map((set, idx) => (
                     <button 
                         key={set.id}
                         onClick={() => setActiveTab(idx)}
-                        className={`px-4 md:px-6 py-2 rounded-2xl font-bold text-sm md:text-lg transition-all shadow-md whitespace-nowrap
+                        className={`px-8 py-4 rounded-3xl font-bold text-xl md:text-2xl transition-all shadow-lg flex-1 max-w-xs whitespace-nowrap
                             ${activeTab === idx 
-                                ? 'bg-purple-500 text-white scale-105 ring-4 ring-purple-200' 
-                                : 'bg-white text-gray-500 hover:bg-purple-50'}`}
+                                ? 'bg-purple-500 text-white transform -translate-y-1 ring-4 ring-purple-200' 
+                                : 'bg-white text-gray-500 hover:bg-purple-50 hover:text-purple-600'}`}
                     >
                         {set.title}
                     </button>
@@ -316,15 +329,15 @@ const LearnView = ({ onBack, recordings, setRecordings, playSound }) => {
             </div>
 
             {recordingMode && (
-                <div className="bg-red-100 text-red-700 px-4 py-2 rounded-xl mb-4 text-center font-bold text-sm animate-pulse">
+                <div className="bg-red-100 text-red-700 px-6 py-3 rounded-2xl mb-4 text-center font-bold text-lg animate-pulse mx-auto max-w-2xl shadow-sm border border-red-200">
                     Tekan mana-mana kotak untuk mula merakam suara anda.
                 </div>
             )}
 
-            <div className="bg-white rounded-3xl shadow-xl p-4 md:p-6 overflow-y-auto flex-1 border-4 border-purple-100 relative">
-                <div className="grid gap-6">
+            <div className="bg-white rounded-[2.5rem] shadow-xl p-6 md:p-8 overflow-y-auto flex-1 border-8 border-purple-100 relative">
+                <div className="grid gap-8 pb-8">
                     {ALL_DATA[activeTab].rows.map((row, rIdx) => (
-                        <div key={rIdx} className="flex flex-wrap justify-center gap-2 md:gap-4">
+                        <div key={rIdx} className="flex flex-wrap justify-center gap-3 md:gap-5">
                             {row.map((item, sIdx) => {
                                 const hasCustomAudio = !!recordings[item.id];
                                 return (
@@ -333,25 +346,25 @@ const LearnView = ({ onBack, recordings, setRecordings, playSound }) => {
                                         onClick={() => handleItemClick(item)}
                                         title={item.label}
                                         className={`
-                                            relative group w-14 h-14 md:w-20 md:h-20 lg:w-24 lg:h-24 
+                                            relative group w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 
                                             flex flex-col items-center justify-center 
-                                            rounded-2xl shadow-md border-b-4 transition-all transform hover:scale-110 active:scale-95
+                                            rounded-3xl shadow-md border-b-[6px] transition-all transform hover:scale-105 active:scale-95
                                             ${sIdx % 2 === 0 
-                                                ? 'bg-blue-100 text-blue-700 border-blue-300 hover:bg-blue-200' 
-                                                : 'bg-pink-100 text-pink-700 border-pink-300 hover:bg-pink-200'}
-                                            ${recordingMode ? 'ring-2 ring-red-400 border-red-400' : ''}
+                                                ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' 
+                                                : 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100'}
+                                            ${recordingMode ? 'ring-4 ring-red-400 border-red-400' : ''}
                                         `}
                                     >
-                                        <span className="text-xl md:text-3xl font-bold">{item.display}</span>
-                                        {item.type === 'taling' && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-yellow-400/80"></span>}
-                                        {item.type === 'pepet' && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-gray-400/50"></span>}
+                                        <span className="text-3xl md:text-5xl font-bold">{item.display}</span>
+                                        {item.type === 'taling' && <span className="absolute top-2 right-2 w-3 h-3 rounded-full bg-yellow-400/80"></span>}
+                                        {item.type === 'pepet' && <span className="absolute top-2 right-2 w-3 h-3 rounded-full bg-gray-400/50"></span>}
                                         {hasCustomAudio && (
-                                            <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1 shadow-sm z-10">
-                                                <Mic size={10} />
+                                            <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1.5 shadow-sm z-10 border-2 border-white">
+                                                <Mic size={14} />
                                             </div>
                                         )}
-                                        <div className="absolute bottom-1 right-1 opacity-0 group-hover:opacity-100 text-xs text-current/50">
-                                            {recordingMode ? <Mic size={12} /> : <Volume2 size={12} />}
+                                        <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 text-xs text-current/50">
+                                            {recordingMode ? <Mic size={16} /> : <Volume2 size={16} />}
                                         </div>
                                     </button>
                                 );
@@ -396,7 +409,7 @@ const BubblePopGame = ({ onBack, playSound }) => {
             setBubbles(prev => [...prev, { 
                 id, item, 
                 left: Math.random() * 80 + 10,
-                size: Math.random() * 40 + 90, // Increased size: 90px to 130px
+                size: Math.random() * 40 + 90, // Large bubbles: 90px to 130px
                 speed: Math.random() * 2 + 3
             }]);
         }, 1200);
@@ -420,7 +433,7 @@ const BubblePopGame = ({ onBack, playSound }) => {
     }, [isPlaying]);
 
     return (
-        <div className="h-full relative overflow-hidden bg-gradient-to-b from-cyan-200 to-blue-400 flex flex-col font-fredoka">
+        <div className="h-full relative overflow-hidden bg-gradient-to-b from-cyan-200 to-blue-400 flex flex-col font-mali">
             <style>{`
                 @keyframes floatUp {
                     0% { transform: translateY(0) scale(0.5); opacity: 0; }
@@ -529,7 +542,7 @@ const MemoryGame = ({ onBack, playSound }) => {
     useEffect(() => { if (solved.length === 6) setWon(true); }, [solved]);
 
     return (
-        <div className="h-full flex flex-col bg-purple-50 p-4 font-fredoka overflow-y-auto">
+        <div className="h-full flex flex-col bg-purple-50 p-4 font-mali overflow-y-auto">
             <style>{`
                 .perspective-1000 { perspective: 1000px; }
                 .transform-style-3d { transform-style: preserve-3d; }
@@ -575,10 +588,10 @@ const MemoryGame = ({ onBack, playSound }) => {
 
 const MainMenu = ({ setView }) => {
     return (
-        <div className="h-full flex flex-col items-center justify-center bg-yellow-50 p-6 space-y-8 font-fredoka overflow-y-auto">
+        <div className="h-full flex flex-col items-center justify-center bg-yellow-50 p-6 space-y-8 font-mali overflow-y-auto">
             <div className="text-center space-y-2 mt-auto md:mt-0">
                 <h1 className="text-5xl md:text-6xl font-extrabold text-orange-500 tracking-wider drop-shadow-sm">
-                    Suku Kata
+                    Vokal dan Suku Kata KV
                 </h1>
                 <p className="text-xl text-orange-400 font-medium">Belajar Sambil Bermain!</p>
             </div>
@@ -647,11 +660,17 @@ export default function App() {
     };
 
     return (
-        <div className="w-full h-screen bg-white overflow-hidden">
-            {view === 'menu' && <MainMenu setView={setView} />}
-            {view === 'learn' && <LearnView onBack={() => setView('menu')} recordings={recordings} setRecordings={setRecordings} playSound={playSound} />}
-            {view === 'bubble' && <BubblePopGame onBack={() => setView('menu')} playSound={playSound} />}
-            {view === 'memory' && <MemoryGame onBack={() => setView('menu')} playSound={playSound} />}
-        </div>
+        <>
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap');
+                .font-mali { font-family: 'Mali', cursive; }
+            `}</style>
+            <div className="w-full h-screen bg-white overflow-hidden font-mali">
+                {view === 'menu' && <MainMenu setView={setView} />}
+                {view === 'learn' && <LearnView onBack={() => setView('menu')} recordings={recordings} setRecordings={setRecordings} playSound={playSound} />}
+                {view === 'bubble' && <BubblePopGame onBack={() => setView('menu')} playSound={playSound} />}
+                {view === 'memory' && <MemoryGame onBack={() => setView('menu')} playSound={playSound} />}
+            </div>
+        </>
     );
 }
